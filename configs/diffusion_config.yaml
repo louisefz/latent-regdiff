@@ -1,0 +1,65 @@
+# Diffusion Configuration
+
+gpu_id: "0"
+learning_rate: 5e-4
+weight_decay: 1e-2
+
+# Latent & model architecture
+latent_dim: 256
+T: 1000
+hidden_dim: 1024
+depth: 12
+heads: 8
+use_sinusoidal_time: false
+
+# Prediction mode: "velocity" or "noise"
+prediction_type: "velocity"
+
+# Style regularization
+use_style_loss: true
+style_loss_weight: 10
+use_label_embedding: false
+
+# Classifier-free guidance
+cfg_w: 0.3
+drop_prob: 0.2
+condition_mode: "cfg"
+
+# Sampling
+sampler: "ddim"        # "ddpm" or "ddim"
+ddim_steps: 50
+ddim_eta: 0.0
+
+# AR decoding settings (inference)
+use_ar_decode: true
+ar_max_length: 10
+ar_temperature: 0.1
+ar_top_k: 5
+ar_top_p: 0.95
+
+# VAE model variant: "VAE" or "VAESimple"
+vae_class: "VAE"
+
+# VAE checkpoint (set per dataset)
+VAE_checkpoint: ""
+
+# Diffusion training
+whether_train_from_scratch: 1
+diffusion_checkpoint: ""
+num_train_epochs: 5000
+
+# Logging
+log_interval: 100
+log_interval_eval: 1000
+save_interval: 5000
+pretrain_steps: 0
+
+start_step: 0
+start_epoch: 0
+
+# Experiment directory (set per experiment)
+experiment_dir: ""
+
+# Inference output paths
+diff_inference_decode_text: ""
+diff_inference_h_pred_npz: ""

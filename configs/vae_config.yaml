@@ -1,0 +1,30 @@
+# VAE Configuration
+
+gpu_id: "0"
+learning_rate: 2e-2
+weight_decay: 1e-2
+latent_dim: 256
+num_epochs: 20
+
+# Model variant: "VAE" (with AR decoder) or "VAESimple" (no AR)
+vae_class: "VAE"
+
+# Encoding mode: "VAE", "AE", or "encoder-decoder"
+mode: "VAE"
+
+# Loss weights
+alpha: 5e-5     # KL loss weight
+beta: 1         # Style classifier loss weight
+
+# Scheduler: "step" (per optimizer step) or "epoch" (per epoch)
+scheduler_step_per: "step"
+
+# Training control
+start_printing_texts_epoch: 0
+start_saving_model_epoch: 0
+train_data_type: 1   # 0: subsample 100k, 1: full dataset
+
+# Paths (override per experiment)
+model_saving_path: "/latentfeadiff/codes/Main_Codes/Saved_models/VAE_models/default"
+text_path: "/envs/latentfeadiff/codes/Main_Codes/Saved_models/VAE_models/default"
+csv_file_loss: "/envs/latentfeadiff/codes/Main_Codes/Log_loss/loss_VAE/default"
